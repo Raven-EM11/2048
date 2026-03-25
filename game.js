@@ -48,8 +48,7 @@ class Game2048 {
         this.handleKeyDown = this.handleKeyDown.bind(this);
         document.addEventListener('keydown', this.handleKeyDown);
 
-        // BUG 2: 选择器写错了，应该是 'new-game-btn' 而不是 'newgame-btn'
-        const newGameBtn = document.getElementById('newgame-btn');
+        const newGameBtn = document.getElementById('new-game-btn');
         if (newGameBtn) {
             newGameBtn.addEventListener('click', () => this.restart());
         }
@@ -105,9 +104,8 @@ class Game2048 {
     handleKeyDown(e) {
         if (this.gameOver) return;
 
-        // BUG 4: 'ArrowUp' 写成了 'ArrowUP'，导致向上移动无效
         const keyMap = {
-            'ArrowUP': 'up',
+            'ArrowUp': 'up',
             'ArrowDown': 'down',
             'ArrowLeft': 'left',
             'ArrowRight': 'right'
