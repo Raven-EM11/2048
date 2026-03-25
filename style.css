@@ -255,12 +255,12 @@ h1 {
 /* BUG 6: 方块数字颜色设置为透明，导致看不到数字 */
 .tile-2 {
     background: linear-gradient(145deg, #eee4da, #e4d9cf);
-    color: transparent;
+    color: #776e65;
 }
 
 .tile-4 {
     background: linear-gradient(145deg, #ede0c8, #e3d5bd);
-    color: transparent;
+    color: #776e65;
 }
 
 .tile-8 {

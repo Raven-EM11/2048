@@ -19,8 +19,7 @@ class Game2048 {
 
     init() {
         this.grid = Array(this.size).fill(null).map(() => Array(this.size).fill(0));
-        // BUG 1: 分数初始化为 undefined 导致显示 NaN
-        this.score = undefined;
+        this.score = 0;
         this.gameOver = false;
         this.gameWon = false;
         this.comboCount = 0;
