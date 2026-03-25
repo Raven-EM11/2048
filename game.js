@@ -323,7 +323,7 @@ class Game2048 {
                     tile.style.width = `${cellSize}px`;
                     tile.style.height = `${cellSize}px`;
                     // BUG 3: 位置计算多加了 20px 偏移
-                    tile.style.left = `${col * (cellSize + gap) + 20}px`;
+                    tile.style.left = `${col * (cellSize + gap)}px`;
                     tile.style.top = `${row * (cellSize + gap)}px`;
 
                     this.tileContainer.appendChild(tile);
