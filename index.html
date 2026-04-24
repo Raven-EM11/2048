@@ -1,59 +1,82 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2048 游戏</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>2048</h1>
-            <div class="score-container">
-                <div class="score-box">
-                    <div class="score-label">分数</div>
-                    <div class="score" id="score">0</div>
-                </div>
-                <div class="score-box">
-                    <div class="score-label">最高分</div>
-                    <div class="score" id="best-score">0</div>
-                </div>
-            </div>
-        </header>
 
-        <div class="game-intro">
-            <p>使用 <strong>方向键</strong> 或 <strong>滑动</strong> 移动方块，相同数字合并！</p>
-            <button id="new-game-btn">新游戏</button>
-        </div>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;海绵宝宝砍腿 🧽🫧&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="particles" id="particles"&gt;&lt;/div&gt;
+    
+    &lt;div class="game-container"&gt;
+        &lt;!-- 开始页面 --&gt;
+        &lt;div class="screen start-screen" id="startScreen"&gt;
+            &lt;h1 class="title"&gt;海绵宝宝砍腿 🧽&lt;/h1&gt;
+            &lt;p class="subtitle"&gt;点击海绵宝宝的腿来得分！&lt;/p&gt;
+            &lt;button class="btn start-btn" id="startBtn"&gt;开始游戏 🎮&lt;/button&gt;
+            &lt;div class="high-score"&gt;
+                最高分: &lt;span id="highScore"&gt;0&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
 
-        <div class="game-container">
-            <div class="grid-container" id="grid-container">
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-            </div>
-            <div class="tile-container" id="tile-container"></div>
-            <div class="game-message" id="game-message">
-                <p></p>
-                <button id="retry-btn">再试一次</button>
-            </div>
-        </div>
-    </div>
+        &lt;!-- 游戏页面 --&gt;
+        &lt;div class="screen game-screen hidden" id="gameScreen"&gt;
+            &lt;div class="game-header"&gt;
+                &lt;div class="score-board"&gt;
+                    &lt;div class="score-item"&gt;
+                        &lt;span class="label"&gt;分数&lt;/span&gt;
+                        &lt;span class="value" id="score"&gt;0&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="score-item"&gt;
+                        &lt;span class="label"&gt;连击&lt;/span&gt;
+                        &lt;span class="value" id="combo"&gt;0&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="score-item"&gt;
+                        &lt;span class="label"&gt;时间&lt;/span&gt;
+                        &lt;span class="value" id="timer"&gt;30&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
 
-    <script src="game.js"></script>
-</body>
-</html>
+            &lt;div class="spongebob-area" id="spongebobArea"&gt;
+                &lt;div class="spongebob" id="spongebob"&gt;
+                    &lt;div class="body"&gt;
+                        &lt;div class="eyes"&gt;
+                            &lt;div class="eye left"&gt;&lt;/div&gt;
+                            &lt;div class="eye right"&gt;&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div class="mouth"&gt;&lt;/div&gt;
+                        &lt;div class="spots"&gt;
+                            &lt;div class="spot"&gt;&lt;/div&gt;
+                            &lt;div class="spot"&gt;&lt;/div&gt;
+                            &lt;div class="spot"&gt;&lt;/div&gt;
+                            &lt;div class="spot"&gt;&lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="legs" id="legs"&gt;
+                        &lt;!-- 腿会动态生成 --&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="combo-text" id="comboText"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 游戏结束页面 --&gt;
+        &lt;div class="screen end-screen hidden" id="endScreen"&gt;
+            &lt;h2 class="end-title"&gt;时间到！⏰&lt;/h2&gt;
+            &lt;div class="final-score"&gt;
+                &lt;p&gt;你的得分&lt;/p&gt;
+                &lt;span id="finalScore"&gt;0&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class="new-record hidden" id="newRecord"&gt;🎉 新纪录！&lt;/div&gt;
+            &lt;button class="btn restart-btn" id="restartBtn"&gt;再玩一次 🔄&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
