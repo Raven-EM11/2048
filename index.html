@@ -3,57 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2048 游戏</title>
-    <link rel="stylesheet" href="style.css">
+    <title>米奇图片生成</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .image-container {
+            margin: 20px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        p {
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>2048</h1>
-            <div class="score-container">
-                <div class="score-box">
-                    <div class="score-label">分数</div>
-                    <div class="score" id="score">0</div>
-                </div>
-                <div class="score-box">
-                    <div class="score-label">最高分</div>
-                    <div class="score" id="best-score">0</div>
-                </div>
-            </div>
-        </header>
-
-        <div class="game-intro">
-            <p>使用 <strong>方向键</strong> 或 <strong>滑动</strong> 移动方块，相同数字合并！</p>
-            <button id="new-game-btn">新游戏</button>
+        <h1>米奇图片</h1>
+        <div class="image-container">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mickey%20Mouse%20with%20ears%20cut%20off%2C%20cartoon%20style%2C%20white%20background&image_size=square_hd" alt="米奇">
         </div>
-
-        <div class="game-container">
-            <div class="grid-container" id="grid-container">
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-                <div class="grid-cell"></div>
-            </div>
-            <div class="tile-container" id="tile-container"></div>
-            <div class="game-message" id="game-message">
-                <p></p>
-                <button id="retry-btn">再试一次</button>
-            </div>
-        </div>
+        <p>生成的米奇图片</p>
     </div>
-
-    <script src="game.js"></script>
 </body>
 </html>
